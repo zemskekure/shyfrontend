@@ -1,0 +1,1282 @@
+/* base star filter */
+.icon-star, .star { filter: var(--star-filter); }
+/* Color system with themes */
+:root {
+  --nav-speed: .5s;
+  --nav-item-speed: .4s;
+  --bg: #B0B9D0;
+  --text: #0b0b0b;
+  --muted: #0b0b0b;
+  --button-bg: rgba(255,255,255,0.0);
+  --button-border: #0b0b0b;
+  --button-text: #0b0b0b;
+  --button-hover-bg: #0b0b0b;
+  --button-hover-text: #ffffff;
+  --star-filter: none;
+}
+
+.dark {
+  --bg: #171C23;
+  --text: #EEEBDD;
+  --muted: #DDD6C3;
+  --button-bg: rgba(255,255,255,0.06);
+  --button-border: #8F96A3;
+  --button-text: #EEEBDD;
+  --button-hover-bg: rgba(255,255,255,0.12);
+  --button-hover-text: #ffffff;
+  --star-filter: invert(1) sepia(16%) saturate(160%) hue-rotate(5deg) brightness(100%) contrast(90%);
+}
+
+/* Fonts (hooks – provide your font files if needed) */
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: local('PP Neue Montreal Medium'), local('PPNeueMontreal-Medium'),
+       url('fonts/ppneuemontreal-medium.otf') format('opentype');
+  font-display: swap;
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Rhymes Text Trial';
+  src: local('Rhymes Text Trial Regular'), local('RhymesTextTrial-Regular'),
+       url('fonts/RhymesTextTrial-Regular.otf') format('opentype');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+html { scroll-behavior: smooth; }
+body { font-family: 'PP Neue Montreal', system-ui, sans-serif; background: var(--bg); color: var(--text); overflow-y: auto; transition: background .25s ease, color .25s ease; }
+
+/* HERO */
+.container { position: relative; width: 100%; height: 100vh; min-height: 560px; overflow: hidden; }
+
+/* Nav */
+.nav { position: absolute; inset-inline: 0; top: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
+.nav-left, .nav-right { display: flex; gap: 10px; align-items: center; }
+
+.nav-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--button-border);
+  border-radius: 9999px;
+  background: var(--button-bg);
+  text-decoration: none;
+  color: var(--button-text);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-button:hover { background: var(--button-hover-bg); color: var(--button-hover-text); }
+
+.good-night-btn .icon-star { width: 13px; height: 13px; display: block; filter: var(--star-filter); }
+.icon-star { width: 13px; height: 13px; filter: var(--star-filter); }
+
+.hide-sm { display: none; }
+
+/* Stars */
+.star {
+  position: absolute;
+  z-index: 5;
+  width: 80px; /* default; JS overrides */
+  pointer-events: auto;
+  transition: left 1.1s ease-in-out, top 1.1s ease-in-out, transform 1.1s ease-in-out, filter .2s ease;
+  transform-origin: center;
+  user-select: none;
+  filter: var(--star-filter);
+}
+
+/* Main (shy*) */
+.main-content {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  z-index: 10;
+}
+
+/* Fixed-size logo block so the center never shifts */
+.logo-block { position: relative; width: 70px; height: 36px; }
+.logo-wrapper { position: relative; width: 70px; height: 36px; }
+.shy-text { font-family: 'PP Neue Montreal', system-ui, sans-serif; font-size: 36px; line-height: 36px; font-weight: 400; letter-spacing: -0.02em; text-transform: lowercase; width: 70px; text-align: left; }
+.asterisk { position: absolute; top: -6px; right: -12px; font-size: 22px; line-height: 1; }
+.tagline { position: absolute; top: 46px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: 'Rhymes Text Trial', Arial, sans-serif !important; font-style: italic; font-size: 16px; color: var(--muted); }
+
+/* Bottom-right signature */
+.yet-shiny { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; z-index: 10; }
+.yet-shiny span { font-family: 'Rhymes Text Trial', Arial, sans-serif !important; font-style: italic; font-size: 14px; color: var(--muted); }
+
+/* -------- Page (beyond hero) -------- */
+.section { width: 100%; }
+.section .inner { max-width: 1200px; margin: 0 auto; padding: 56px 24px; position: relative; }
+
+.section-intro { background: #9B6B5C; color: #0b0b0b; }
+.section-intro .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; }
+.section-intro h2 { font-size: 18px; margin-bottom: 14px; }
+.section-intro p { font-size: 16px; line-height: 1.6; margin-bottom: 16px; }
+.section-intro .photos { position: relative; min-height: 520px; }
+.section-intro .photo-main { position: absolute; left: 60px; top: 120px; width: min(380px, 42vw); height: auto; box-shadow: 0 10px 25px rgba(0,0,0,.18); }
+.section-intro .photo-top { position: absolute; right: 0; top: 0; width: min(360px, 42vw); height: auto; box-shadow: 0 10px 25px rgba(0,0,0,.18); }
+.section-intro .contact { position: absolute; right: 0; bottom: 10px; font-size: 14px; }
+.section-intro .contact h3 { font-size: 14px; margin-bottom: 8px; }
+.section-intro .contact .row { display: grid; grid-template-columns: 42px 1fr; gap: 8px; margin: 2px 0; }
+
+.section .doodle { position: absolute; filter: var(--star-filter); }
+.section-intro .doodle-bird { top: 54px; left: 52%; width: 42px; }
+.section-intro .doodle-star-small { left: 8%; top: 72%; width: 16px; }
+.section-intro .doodle-star-right { right: 28%; top: 42%; width: 20px; }
+
+.section-auditions { background: #E9E6C8; color: #0b0b0b; border-top: 1px solid rgba(0,0,0,.12); border-bottom: 1px solid rgba(0,0,0,.12); }
+.section-auditions .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
+.section-auditions .eyebrow { font-size: 14px; margin-bottom: 10px; }
+.section-auditions p { font-size: 16px; line-height: 1.6; }
+.section-auditions .cta { justify-self: end; align-self: start; margin-top: 10px; }
+.button-pill { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 18px; border: 1px solid currentColor; border-radius: 999px; font-size: 12px; background: transparent; cursor: pointer; }
+
+.section-about { background: #B4ACC8; color: #0b0b0b; }
+.section-about .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: start; }
+.section-about h2 { font-size: 18px; margin-bottom: 14px; }
+.section-about p { font-size: 16px; line-height: 1.6; margin-bottom: 14px; }
+.section-about .photo-about { width: min(520px, 46vw); height: auto; box-shadow: 0 10px 25px rgba(0,0,0,.18); }
+.section-about .footnote { position: absolute; left: 8px; bottom: 8px; font-size: 12px; opacity: .8; }
+.section-about .doodle-left { bottom: 44px; left: 18%; width: 24px; }
+.section-about .doodle-right { right: 14%; bottom: 80px; width: 22px; }
+
+/* responsive */
+@media (min-width: 640px) { .hide-sm { display: inline-flex; } .nav { padding: 16px 20px; } }
+@media (max-width: 980px) {
+  .section-intro .grid, .section-auditions .grid, .section-about .grid { grid-template-columns: 1fr; }
+  .section-intro .photos { min-height: 480px; }
+  .section-intro .photo-main { position: relative; left: 0; top: 0; width: 70%; }
+  .section-intro .photo-top { position: relative; width: 60%; margin: 10px 0 0 auto; }
+  .section-intro .contact { position: relative; right: auto; bottom: auto; margin-top: 18px; }
+  .section .doodle { opacity: .5; }
+}
+
+
+/* ==== Type & Composition Tweaks (designer pass) ==== */
+:root {
+  --nav-speed: .5s;
+  --nav-item-speed: .4s;
+  --measure: 36em;        /* comfortable line length (~630px at 18px) */
+  --base: clamp(16px, 0.9vw + 12px, 18px);
+  --small: clamp(12px, 0.5vw + 9px, 14px);
+}
+
+body { font-size: var(--base); letter-spacing: -0.01em; }
+
+.section .inner { max-width: 1180px; padding: 64px 28px; }
+
+/* Copy blocks use a readable measure */
+.section .copy { max-width: var(--measure); }
+.section h2 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.8rem; }
+.section p { font-size: 1rem; line-height: 1.58; margin-bottom: 1rem; }
+
+/* Intro layout closer to comp: narrower left column, roomy right for images */
+.section-intro .grid {
+  grid-template-columns: minmax(280px, 440px) 1fr;
+  gap: 40px;
+}
+.section-intro .photos { min-height: 640px; }
+.section-intro .photo-top {
+  width: min(420px, 44vw);
+  top: 0;
+  right: 0;
+  border-radius: 6px;
+}
+.section-intro .photo-main {
+  width: min(420px, 44vw);
+  left: 80px;
+  top: 160px;
+  border-radius: 6px;
+}
+.section-intro .contact { right: 8px; bottom: 0; font-size: var(--small); }
+.section-intro .contact .row { grid-template-columns: 44px 1fr; }
+
+/* Auditions band type rhythm */
+.section-auditions .eyebrow { font-size: var(--small); text-transform: none; letter-spacing: 0; }
+.section-auditions p { max-width: var(--measure); }
+
+/* About section: copy left at measure, large image right */
+.section-about .grid {
+  grid-template-columns: minmax(300px, 520px) 1fr;
+  gap: 48px;
+}
+.section-about .photo-about { width: min(560px, 48vw); border-radius: 6px; }
+
+.section-about .footnote { font-size: 12px; opacity: .7; }
+
+/* Doodles scale slightly up to match comp */
+.section-intro .doodle-bird { width: 48px; }
+.section-intro .doodle-star-small { width: 18px; }
+.section-intro .doodle-star-right { width: 22px; }
+.section-about .doodle-left { width: 26px; }
+.section-about .doodle-right { width: 24px; }
+
+@media (max-width: 980px) {
+  .section-intro .photos { min-height: 520px; }
+  .section-intro .photo-main { left: 0; top: 0; width: 72%; }
+  .section-intro .photo-top { width: 64%; margin-left: auto; }
+  .section-about .grid { grid-template-columns: 1fr; }
+  .section-about .photo-about { width: 86%; margin: 6px auto 0; }
+}
+
+
+/* ===== Requested tweaks: photo overlap + body type ===== */
+:root{ --radius: 5px; 
+  --para: clamp(17px, 0.9vw + 12px, 19px);
+  --small: clamp(13px, 0.5vw + 9px, 15px);
+  --lh: 1.6;
+}
+
+body{ font-size: var(--para); }
+
+/* Use Montreal for UI/headings; Rhymes for body copy */
+.section h2, .nav-button, .yet-shiny span, .eyebrow { font-family: 'PP Neue Montreal', system-ui, sans-serif; }
+.section p, .section .copy { font-family: 'Rhymes Text Trial', Arial, sans-serif !important; }
+
+.section p{ font-size: var(--para); line-height: var(--lh); }
+.section .copy{ max-width: 38em; }
+
+/* Force photo overlap on large screens */
+.section-intro .photos{ position: relative; min-height: 680px; }
+.section-intro .photo-top,
+.section-intro .photo-main{ position: absolute; display:block; object-fit: cover; height:auto; border-radius: 8px; }
+.section-intro .photo-top{ right: 24px; top: 8px; width: min(520px, 46vw); z-index: 1; }
+.section-intro .photo-main{ left: 120px; top: 160px; width: min(520px, 46vw); z-index: 2; }
+
+.section-intro .contact{ right: 6px; bottom: -6px; font-size: var(--small); }
+
+/* Medium screens: still overlap but tighter */
+@media (max-width: 1200px){
+  .section-intro .photo-top{ right: 16px; width: 44vw; }
+  .section-intro .photo-main{ left: 72px; width: 44vw; top: 140px; }
+}
+
+/* Small screens: stack */
+@media (max-width: 980px){
+  .section-intro .photos{ min-height: 520px; }
+  .section-intro .photo-main{ position: relative; left: 0; top: 0; width: 74%; z-index: 2; }
+  .section-intro .photo-top{ position: relative; width: 62%; margin: 10px 0 0 auto; right:auto; top:auto; z-index: 1; }
+  .section-intro .contact{ position: relative; right:auto; bottom:auto; margin-top: 14px; }
+}
+
+/* Auditions band typography sizing */
+.section-auditions .eyebrow{ font-size: var(--small); }
+.section-auditions p{ font-size: var(--para); }
+
+
+/* ==== Fix: no shadows & no overlay in intro photos ==== */
+.section-intro .photo-top,
+.section-intro .photo-main{
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  z-index: auto !important;
+  box-shadow: none !important;
+  display: block;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px; /* keep if your comp wants rounded corners */
+  width: min(520px, 46vw);
+}
+
+.section-intro .photo-top{
+  margin-left: auto;        /* align to the right */
+  margin-top: 0;
+}
+
+.section-intro .photo-main{
+  margin-left: 80px;        /* nudge inward like the comp */
+  margin-top: 24px;         /* spacing so they do NOT overlap */
+}
+
+/* Medium screens: keep spacing but scale naturally */
+@media (max-width: 1200px){
+  .section-intro .photo-main{ margin-left: 48px; }
+}
+
+/* Small screens: simple vertical stack */
+@media (max-width: 980px){
+  .section-intro .photo-top,
+  .section-intro .photo-main{ width: 88%; margin-left: auto; margin-right: auto; }
+  .section-intro .photo-main{ margin-top: 14px; }
+}
+
+
+/* --- Contact composition (brown section) --- */
+.section-intro .contact{
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 12px;
+  row-gap: 6px;
+  text-align: left;
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: var(--para);
+  line-height: var(--lh);
+}
+.section-intro .contact h3{
+  grid-column: 1 / -1;
+  margin-bottom: 6px;
+  font-size: var(--para);
+  font-weight: 600;
+}
+.section-intro .contact .row{ display: contents; }
+.section-intro .contact .row > :first-child{ opacity: .8; }
+
+/* --- Auditions headline same size as body --- */
+.section-auditions .eyebrow{
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: var(--para);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* --- Register CTA matches top button --- */
+.section-auditions .cta .nav-button{
+  align-self: start;
+  justify-self: end;
+}
+
+
+/* ===== Composition pass: brown section ===== */
+
+/* Left copy matches Figma: fixed measure on desktop */
+.section-intro .copy{
+  max-width: 479px;
+}
+.section-intro .copy p{
+  font-size: 24px;
+  line-height: 1.2;   /* 120% */
+  letter-spacing: 0;
+}
+
+/* Right column: photos sit NEXT TO EACH OTHER (side-by-side) */
+.section-intro .photos{
+  position: relative;
+  min-height: initial;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.section-intro .photo-top,
+.section-intro .photo-main{
+  position: static !important;
+  width: 100% !important;
+  height: auto;
+  margin: 0 !important;
+  box-shadow: none !important;
+  border-radius: 8px;
+}
+
+/* Contact block sits UNDER the two photos, aligned to right */
+.section-intro .contact{
+  position: static !important;
+  margin-top: 24px;
+  margin-right: 2px;
+  display: grid;
+  grid-template-columns: 44px auto;
+  column-gap: 12px;
+  row-gap: 6px;
+  justify-content: end;         /* push grid to the right */
+  text-align: left;
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: var(--para);
+  line-height: var(--lh);
+}
+.section-intro .contact h3{
+  grid-column: 1 / -1;
+  margin-bottom: 6px;
+  font-size: var(--para);
+  font-weight: 600;
+}
+.section-intro .contact .row{ display: contents; }
+.section-intro .contact .row > :first-child{ opacity: .8; }
+
+/* About (lavender) photo: no shadow */
+.section-about .photo-about{
+  box-shadow: none !important;
+}
+
+/* Auditions headline already equals body; ensure no oversizing */
+.section-auditions .eyebrow{
+  font-size: var(--para);
+  font-weight: 600;
+}
+
+/* Responsive fallbacks */
+@media (max-width: 1100px){
+  .section-intro .copy{ max-width: 560px; }
+  .section-intro .copy p{ font-size: clamp(18px, 2.2vw, 24px); line-height: 1.35; }
+}
+@media (max-width: 860px){
+  .section-intro .photos{ grid-template-columns: 1fr; }
+  .section-intro .contact{ justify-content: start; }
+}
+
+
+/* === v6r1: enforce portrait left, grass right === */
+.section-intro .photos{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.section-intro .photo-main{ order:1; }
+.section-intro .photo-top{ order:2; }
+@media (max-width:860px){
+  .section-intro .photos{ grid-template-columns:1fr; }
+  .section-intro .photo-main{ order:1; }
+  .section-intro .photo-top{ order:2; }
+}
+
+
+/* === v6r1: heading & paragraph sizes === */
+.section-intro h2{
+  font-family:'PP Neue Montreal',system-ui,sans-serif;
+  font-weight:500;            /* Medium */
+  font-size:24px;
+  line-height:1.2;
+  letter-spacing:0;
+  margin-bottom:12px;
+}
+.section-intro .copy p{
+  font-family: 'Rhymes Text Trial', Arial, sans-serif !important;
+  font-size:24px;
+  line-height:1.2;
+  letter-spacing:0;
+}
+
+
+/* ===== v6r1-fix: sticky nav, edge alignment, bigger photos ===== */
+
+/* Sticky nav across the site */
+.nav{
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Give the hero a bit more top room since nav is fixed */
+.container{ padding-top: 46px; }
+
+/* Sections: widen max width a bit and reduce side padding to hug edges more */
+.section .inner{ max-width: 1360px; padding-left: 24px; padding-right: 24px; }
+
+/* Intro/brown grid: fixed left column near Figma width, roomy right column */
+.section-intro .grid{
+  grid-template-columns: minmax(440px, 520px) 1fr;
+  gap: 32px;
+}
+
+/* Left copy: exact sizes */
+.section-intro h2{
+  font-family:'PP Neue Montreal',system-ui,sans-serif;
+  font-weight:500;            /* Medium */
+  font-size:24px;
+  line-height:1.2;
+  margin-bottom:12px;
+}
+.section-intro .copy{ max-width:520px; }
+.section-intro .copy p{
+  font-family: 'Rhymes Text Trial', Arial, sans-serif !important;
+  font-size:24px;
+  line-height:1.2;            /* 120% */
+  letter-spacing:0;
+}
+
+/* Right column: photos side-by-side and larger */
+.section-intro .photos{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items:start;
+}
+.section-intro .photo-main,
+.section-intro .photo-top{
+  width:100% !important;
+  height:auto;
+  border-radius: 8px;
+}
+
+/* Keep order: portrait LEFT, grass RIGHT */
+.section-intro .photo-main{ order:1; }
+.section-intro .photo-top{ order:2; }
+
+/* Contact under photos, right-aligned as before */
+.section-intro .contact{ justify-content:end; }
+
+/* Responsive: collapse photos on small screens */
+@media (max-width: 980px){
+  .section-intro .grid{ grid-template-columns: 1fr; }
+  .section-intro .photos{ grid-template-columns:1fr; gap:16px; }
+  .section-intro .contact{ justify-content:start; }
+}
+
+
+/* === v6r2: fluid scaling above 1360px (MacBook full-screen) === */
+@media (min-width: 1361px){
+  /* let the page breathe on big screens but keep 24px inset */
+  .section .inner{ max-width: clamp(1360px, 92vw, 1680px); }
+  /* keep copy column fixed; let photo column grow */
+  .section-intro .grid{ grid-template-columns: 520px 1fr; }
+  .section-intro .photos{ gap: 32px; }
+}
+
+
+/* === v6r3: 20px edge inset, larger-left photo column, heading fix === */
+
+/* 20px edge for nav + sections */
+.nav{ padding-left:20px !important; padding-right:20px !important; }
+.section .inner{ padding-left:20px !important; padding-right:20px !important; }
+
+/* Heading "shy" — Montreal Medium 24 */
+.section-intro h2{
+  font-family:'PP Neue Montreal',system-ui,sans-serif !important;
+  font-weight:500 !important;   /* Medium, not bold */
+  font-size:24px !important;
+  line-height:1.2 !important;
+  letter-spacing:0 !important;
+}
+
+/* Paragraphs already 24/120; enforce here just in case */
+.section-intro .copy p{
+  font-family: 'Rhymes Text Trial', Arial, sans-serif !important;
+  font-size:24px !important;
+  line-height:1.2 !important;
+  letter-spacing:0 !important;
+}
+
+/* Photos: left bigger, right smaller */
+.section-intro .photos{
+  display:grid;
+  grid-template-columns: 1.25fr 0.9fr;   /* portrait larger */
+  gap: 28px;
+  align-items:start;
+}
+.section-intro .photo-main{ order:1; width:100% !important; height:auto; }
+.section-intro .photo-top{  order:2; width:100% !important; height:auto; }
+
+/* Big screens: let the right column keep growing but retain left dominance */
+@media (min-width: 1361px){
+  .section-intro .photos{ grid-template-columns: 1.35fr 0.9fr; gap:32px; }
+}
+
+/* Tablet & below: stack */
+@media (max-width: 980px){
+  .section-intro .photos{ grid-template-columns:1fr; gap:16px; }
+}
+
+
+/* === v6r3b: exact 20px edge + hard photo order === */
+:root{ --edge: 20px; }
+
+/* exact edge inset for both nav and sections */
+.nav{ padding-left: var(--edge) !important; padding-right: var(--edge) !important; }
+.section .inner{ padding-left: var(--edge) !important; padding-right: var(--edge) !important; }
+
+/* prevent any stray margins that push copy in */
+.section-intro .copy{ margin-left: 0 !important; }
+.section-intro .grid{ margin-left: 0 !important; }
+
+/* photos: portrait LEFT (bigger), grass RIGHT (smaller) */
+.section-intro .photos{
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;  /* bigger left */
+  gap: 28px;
+}
+.section-intro .photo-main{ order: 1 !important; width: 100% !important; height: auto; }
+.section-intro .photo-top{  order: 2 !important; width: 100% !important; height: auto; }
+
+@media (min-width: 1361px){
+  .section-intro .photos{ grid-template-columns: 1.45fr 0.95fr; }
+}
+@media (max-width: 980px){
+  .section-intro .photos{ grid-template-columns: 1fr; gap: 16px; }
+}
+
+
+/* === v6r3c: lock 20px edge on brown section + grid-areas for photos + heading fix === */
+
+/* Brown section uses full width with exact 20px inset */
+.section-intro .inner{
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+
+/* Heading "shy" — Montreal Medium 24 */
+.section-intro h2{
+  font-family:'PP Neue Montreal',system-ui,sans-serif !important;
+  font-weight:500 !important;
+  font-size:24px !important;
+  line-height:1.2 !important;
+  letter-spacing:0 !important;
+  margin: 0 0 12px 0 !important;
+}
+
+/* Brown grid: fixed left copy width, flexible photo column */
+.section-intro .grid{
+  grid-template-columns: 520px 1fr !important;
+  gap: 28px !important;
+}
+
+/* Photos: use grid-areas so the order cannot flip; bigger-left ratio */
+.section-intro .photos{
+  display:grid !important;
+  grid-template-areas: "portrait grass" !important;
+  grid-template-columns: 1.4fr 0.9fr !important;
+  gap: 28px !important;
+  align-items:start !important;
+}
+.section-intro .photo-main{ grid-area: portrait !important; width:100% !important; height:auto !important; }
+.section-intro .photo-top{  grid-area: grass !important;    width:100% !important; height:auto !important; }
+
+@media (max-width: 980px){
+  .section-intro .grid{ grid-template-columns: 1fr !important; }
+  .section-intro .photos{
+    grid-template-areas: "portrait" "grass" !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+}
+
+
+/* === v6r3d: contact sits to the RIGHT of the big portrait (under grass) === */
+.section-intro .photos{
+  display:grid !important;
+  grid-template-areas:
+    "portrait grass"
+    "portrait contact" !important;   /* contact under grass, right of portrait */
+  grid-template-columns: 1.4fr 0.9fr !important;
+  gap: 28px !important;
+  align-items:start !important;
+}
+.section-intro .photo-main{ grid-area: portrait !important; width:100% !important; height:auto !important; }
+.section-intro .photo-top{  grid-area: grass !important;    width:100% !important; height:auto !important; }
+
+/* Contact sits in right column, no extra margins */
+.section-intro .contact{
+  grid-area: contact !important;
+  justify-self: start !important;
+  align-self: start !important;
+  margin: 0 !important;
+  /* keep the label/value grid */
+  display: grid !important;
+  grid-template-columns: 44px auto !important;
+  column-gap: 12px !important;
+  row-gap: 6px !important;
+}
+.section-intro .contact h3{ grid-column: 1 / -1; margin-bottom: 6px; }
+
+
+/* === v6r3e: contact aligned with portrait bottom === */
+.section-intro .photos{
+  /* keep the 2x2 layout */
+  grid-template-areas: "portrait grass" "portrait contact" !important;
+}
+.section-intro .contact{
+  grid-area: contact !important;
+  align-self: end !important;     /* <-- bottom align with portrait */
+  justify-self: start !important;
+  margin: 0 !important;
+}
+
+
+/* === v6r3f: Contact typography + global paragraph style === */
+
+/* Global body copy inside sections: Rhymes 24/120 */
+.section p{
+  font-family: 'Rhymes Text Trial', Arial, sans-serif !important;
+  font-size:24px !important;
+  line-height:1.2 !important;
+  letter-spacing:0 !important;
+}
+
+/* Auditions eyebrow keeps Montreal for hierarchy (same size as body) */
+.section-auditions .eyebrow{
+  font-family:'PP Neue Montreal', system-ui, sans-serif !important;
+  font-size:24px !important;
+  font-weight:600 !important;
+}
+
+/* Contact block: headings and labels in Montreal, values in Rhymes */
+.section-intro .contact{
+  font-size:24px !important;
+  line-height:1.2 !important;
+}
+.section-intro .contact h3{
+  font-family:'PP Neue Montreal', system-ui, sans-serif !important;
+  font-weight:600 !important;
+  font-size:24px !important;
+  line-height:1.2 !important;
+  margin:0 0 6px 0 !important;
+}
+.section-intro .contact .row > :first-child{
+  font-family:'PP Neue Montreal', system-ui, sans-serif !important; /* tel/mail labels */
+  font-weight:500 !important;
+}
+.section-intro .contact .row > :last-child{
+  font-family: 'Rhymes Text Trial', Arial, sans-serif !important;               /* number & email */
+  font-weight:400 !important;
+}
+
+
+/* === v6r3g: Global H2 style + register CTA position === */
+
+/* All section H2s identical to the first 'shy' heading */
+.section h2{
+  font-family:'PP Neue Montreal', system-ui, sans-serif !important;
+  font-weight:500 !important;         /* Medium */
+  font-size:24px !important;
+  line-height:1.2 !important;
+  letter-spacing:0 !important;
+  margin:0 0 12px 0 !important;
+}
+
+/* Register CTA: sit directly under the paragraph, left-aligned */
+.section-auditions .grid{
+  display:grid;
+  grid-template-columns: 1fr;     /* stack content then CTA */
+  row-gap: 12px;
+}
+.section-auditions .cta{
+  grid-column: 1;
+  justify-self: start;            /* align left like contact */
+  align-self: end;                /* visually sits at bottom of the text block */
+  margin-top: 4px;
+}
+.section-auditions .cta .nav-button{
+  padding: 7px 14px;              /* same as top nav buttons */
+}
+
+
+/* === v6r3h: unify all headlines to match first 'Shy' h2 === */
+:root{
+  --h2-font: 'PP Neue Montreal', system-ui, sans-serif;
+  --h2-weight: 500;    /* Medium */
+  --h2-size: 24px;
+  --h2-lh: 1.2;
+}
+
+.section h2,
+.section-intro .contact h3,
+.section-auditions .eyebrow{
+  font-family: var(--h2-font) !important;
+  font-weight: var(--h2-weight) !important;
+  font-size: var(--h2-size) !important;
+  line-height: var(--h2-lh) !important;
+  letter-spacing: 0 !important;
+  margin: 0 0 12px 0 !important;
+}
+
+/* === Work page (Build 7.5) === */
+.work-page{ background:#b9b3c7; color:#181818; }
+.work-wrap{ padding:0 20px 48px; margin-top:47px; }
+
+.work-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(477px,1fr)); gap:20px; }
+.work-card{ background: transparent; border-radius: var(--radius); overflow:hidden; }
+.work-thumb{ width:100%; aspect-ratio:477/269; background:#ddd; overflow:hidden; border-radius: var(--radius); }
+.work-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+.work-meta{ padding:10px; background: transparent; }
+.work-meta .title{ font-family:'PP Neue Montreal', system-ui, sans-serif; font-size:15px; font-weight:500; margin-bottom:6px; }
+.work-meta .desc{ font-family: 'Rhymes', 'Rhymes Text Trial', Arial, sans-serif !important; font-size:15px; line-height:1.4; color:#333; }
+
+/* Consistent corner radius across UI */
+img, .thumb, .work-thumb, .work-card, .photo, .photo-main, .photo-top,
+.section-intro img, .section img, .card { border-radius: var(--radius); overflow:hidden; }
+.nav .button, .button{ border-radius: var(--radius) !important; }
+
+/* Mobile nav: keep all buttons visible by wrapping */
+.nav{ flex-wrap: wrap; }
+@media (max-width: 520px){
+  .nav { gap:8px; }
+  .nav .left{ flex:1 1 100%; display:flex; flex-wrap:wrap; gap:8px; row-gap:8px; }
+  .nav .right{ flex:1 1 100%; display:flex; gap:8px; justify-content:flex-end; margin-top:6px; }
+}
+
+/* Build 7.6: robust work-page offset + non-shrinking buttons */
+:root{ --work-gap: 47px; } /* default */
+.work-page .work-wrap{ margin-top: var(--work-gap) !important; }
+.nav .button{ flex: 0 0 auto; white-space: nowrap; } /* do not shrink 'register' */
+
+/* Build 7.7: mobile nav becomes single-row with horizontal scroll */
+@media (max-width: 540px){
+  .nav{ flex-wrap: nowrap; }
+  .nav .left{
+    flex: 1 1 auto;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav .left::-webkit-scrollbar{ display:none; }
+  .nav .button{ flex: 0 0 auto; white-space: nowrap; }
+  .nav .right{ flex: 0 0 auto; margin-left: 8px; }
+}
+
+/* Build 7.8: stacked mobile nav (guarantees all items visible) */
+@media (max-width: 540px){
+  .nav{ flex-direction: column; align-items: stretch; gap:8px; }
+  .nav .left{ order:1; flex: none; display:flex; flex-wrap: wrap; gap:8px; }
+  .nav .right{ order:2; flex: none; display:flex; gap:8px; justify-content: flex-end; }
+  .nav .button{ flex: 0 0 auto; white-space: nowrap; padding:6px 10px; }
+}
+
+/* Build 7.9: bulletproof two-row mobile nav */
+@media (max-width: 600px){
+  body .nav{ 
+    flex-wrap: wrap !important; 
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    overflow: visible !important;
+  }
+  body .nav .left, 
+  body .nav .right{
+    flex: 0 0 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  body .nav .right{ justify-content: flex-end !important; }
+  body .nav .button{
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
+    white-space: nowrap !important;
+  }
+}
+
+
+
+/* === Mobile fixes v7.9.1 (ChatGPT) === */
+
+/* A) Mobile nav rework: keep language/toggle on the RIGHT, make LEFT a rolling (scrollable) nav */
+@media (max-width: 640px){
+  .nav{ gap:8px; }
+  .nav-left{
+    flex: 1 1 auto;
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-left::-webkit-scrollbar{ display:none; }
+  .nav-left .nav-button{
+    flex:0 0 auto;
+    white-space:nowrap;
+  }
+  .nav-right{
+    flex: 0 0 auto;
+    display:flex;
+    gap:8px;
+    margin-left:4px;
+    justify-content:flex-end;
+    align-items:center;
+  }
+}
+
+/* Optional ultra-narrow fallback: stack LEFT buttons if width is tiny */
+@media (max-width: 360px){
+  .nav-left{
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+/* B) Brown section (“shy …”): full-width stacked photos, contact left below them; neutralize blue tel link */
+@media (max-width: 640px){
+  .section-intro .grid{ grid-template-columns: 1fr !important; }
+  .section-intro .photos{
+    grid-template-columns: 1fr !important;
+    min-height: unset !important;
+  }
+  .section-intro .photo-main,
+  .section-intro .photo-top{
+    position: relative !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+  .section-intro .contact{
+    order: 3;
+    grid-column: 1 / -1;
+    justify-self: start;
+    align-self: start;
+    margin-top: 12px !important;
+    text-align: left !important;
+  }
+  .section-intro .contact a{
+    color: var(--text) !important;
+    text-decoration: none !important;
+  }
+}
+
+
+
+/* === Mobile fixes v7.9.2 (ChatGPT) === */
+
+/* A) NAV: two-column grid keeps LEFT scroll + RIGHT pinned */
+@media (max-width: 640px){
+  .nav{
+    display: grid !important;
+    grid-template-columns: 1fr auto !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important; /* just in case */
+  }
+  .nav-left{
+    display:flex !important;
+    gap:8px !important;
+    overflow-x:auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none;
+  }
+  .nav-left::-webkit-scrollbar{ display:none; }
+  .nav-left .nav-button{ flex:0 0 auto; white-space:nowrap; }
+  .nav-right{
+    display:flex !important;
+    gap:8px !important;
+    justify-self: end !important;
+  }
+}
+
+/* B) Brown section: force full-width stacked photos; align with paragraph */
+@media (max-width: 640px){
+  .section-intro .grid{ grid-template-columns: 1fr !important; }
+
+  .section-intro .photos{
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    min-height: unset !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .section-intro .photo-main,
+  .section-intro .photo-top{
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+  }
+
+  .section-intro .contact{
+    order: 3;
+    align-self: flex-start !important;
+    justify-self: start !important;
+    margin: 8px 0 0 0 !important;
+    text-align: left !important;
+  }
+
+  /* remove default link blue for tel/email */
+  .section-intro .contact a{
+    color: var(--text) !important;
+    text-decoration: none !important;
+  }
+}
+
+
+/* === Mobile nav v7.9.2 === */
+@media (max-width: 640px){
+  .nav{
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 8px 10px;
+  }
+  .nav-left{
+    display:flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  .nav-right{
+    align-self: start !important;
+    justify-self: end !important;
+    display:flex !important;
+    gap: 8px !important;
+  }
+  /* Show all buttons on mobile (no hide) */
+  .hide-sm{ display: inline-flex !important; }
+}
+
+
+/* === Brown section mobile layout: full-width stacked photos + left-aligned contact === */
+@media (max-width: 640px){
+  .section-intro .grid{ grid-template-columns: 1fr !important; }
+  .section-intro .photos{
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    min-height: unset !important;
+  }
+  .section-intro .photo-main,
+  .section-intro .photo-top{
+    width: 100% !important;
+    height: auto !important;
+    position: relative !important;
+    left: 0 !important;
+    top: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+  .section-intro .contact{
+    order: 3;
+    grid-column: 1 / -1;
+    justify-self: start;
+    align-self: start;
+    margin-top: 16px !important;
+    text-align: left !important;
+  }
+  .section-intro .contact a,
+  a[href^="tel"]{
+    color: var(--text) !important;
+    text-decoration: none !important;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+  }
+}
+
+
+/* === Mobile left-nav collapsed view (v7.9.3) === */
+@media (max-width: 640px){
+  /* When collapsed, show only the first left button ("shy") */
+  .nav.nav-collapsed .nav-left .nav-button:not(:first-child){
+    display: none !important;
+  }
+  /* When expanded (toggled), show them all again */
+  .nav.nav-collapsed.nav-expanded .nav-left .nav-button{
+    display: inline-flex !important;
+  }
+}
+
+/* === Rolling animation for left-nav (v7.9.5) === */
+@media (max-width: 640px){
+  .nav-left{
+    overflow: hidden;
+    max-height: var(--nav-expanded-h, 500px);
+    transition: max-height .5s ease;
+  }
+  .nav.nav-collapsed .nav-left{
+    max-height: var(--nav-collapsed-h, 40px);
+  }
+  .nav .nav-left .nav-button{
+    transition: opacity .4s ease, transform .4s ease;
+    will-change: opacity, transform;
+  }
+  /* collapsed: hide items after the first; keep them in flow for height calc */
+  .nav.nav-collapsed .nav-left .nav-button:not(:first-child){
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+  }
+  /* when expanded they roll in */
+  .nav.nav-expanded .nav-left .nav-button{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* stagger the rollout */
+  .nav .nav-left .nav-button:nth-child(2){ transition-delay: .06s; }
+  .nav .nav-left .nav-button:nth-child(3){ transition-delay: .06s; }
+  .nav .nav-left .nav-button:nth-child(4){ transition-delay: .09s; }
+  .nav .nav-left .nav-button:nth-child(5){ transition-delay: .12s; }
+  .nav .nav-left .nav-button:nth-child(6){ transition-delay: .15s; }
+}
+
+
+/* === Mobile nav animation fix & dark mode (v7.9.8) === */
+@media (max-width: 640px){
+  /* ensure buttons are always in the flow for height measurement */
+  .nav .nav-left .nav-button{ display:inline-flex; }
+  /* collapsing hides via opacity+transform only, not display */
+  .nav.nav-collapsed .nav-left .nav-button:not(:first-child){
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+  }
+  .nav.nav-expanded .nav-left .nav-button{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .nav-left{
+    overflow:hidden;
+    transition: max-height var(--nav-speed, .5s) ease;
+  }
+  /* drawer heights */
+  .nav.nav-expanded .nav-left{ max-height: var(--nav-expanded-h, 480px); }
+  .nav.nav-collapsed .nav-left{ max-height: var(--nav-collapsed-h, 40px); }
+
+  /* stagger (forward) */
+  .nav.nav-expanded .nav-left .nav-button:nth-child(2){ transition-delay:.06s }
+  .nav.nav-expanded .nav-left .nav-button:nth-child(3){ transition-delay:.12s }
+  .nav.nav-expanded .nav-left .nav-button:nth-child(4){ transition-delay:.18s }
+  .nav.nav-expanded .nav-left .nav-button:nth-child(5){ transition-delay:.24s }
+
+  /* stagger (reverse) */
+  .nav.nav-collapsed .nav-left .nav-button:nth-child(2){ transition-delay:.24s }
+  .nav.nav-collapsed .nav-left .nav-button:nth-child(3){ transition-delay:.18s }
+  .nav.nav-collapsed .nav-left .nav-button:nth-child(4){ transition-delay:.12s }
+  .nav.nav-collapsed .nav-left .nav-button:nth-child(5){ transition-delay:.06s }
+}
+
+/* Night mode color mapping */
+html.dark, body.dark { background: #36373B; color: #EAE7D4; }
+html.dark .container, body.dark .container { background: #36373B; color: #EAE7D4; }
+html.dark .section-intro, body.dark .section-intro { background: #4A5251; color: #EAE7D4; }
+html.dark .section-auditions, body.dark .section-auditions { background: #5D5B4F; color: #EAE7D4; }
+html.dark .section-about, body.dark .section-about { background: #36343E; color: #EAE7D4; }
+html.dark .work-page { background: #36373B; color: #EAE7D4; }
+
+/* Stars => #EAE7D4 using filter */
+html.dark .star, html.dark .icon-star { filter: invert(90%) sepia(7%) saturate(560%) hue-rotate(12deg) brightness(96%) contrast(88%); }
+
+/* Nav buttons in dark */
+html.dark .nav-button{ border-color:#EAE7D4; color:#EAE7D4; background: rgba(234,231,212,0.06); }
+html.dark .nav-button:hover{ background: rgba(234,231,212,0.14); color:#EAE7D4; }
+
+@media (max-width: 640px){ .hide-sm{ display:inline-flex !important; } }
+
+
+/* === Animation enforcement (v7.9.9) === */
+@media (max-width: 640px){
+  .nav-left{
+    overflow:hidden;
+    transition: max-height var(--nav-speed) ease !important;
+  }
+  .nav .nav-left .nav-button{
+    transition: opacity var(--nav-item-speed) ease, transform var(--nav-item-speed) ease !important;
+    will-change: opacity, transform;
+    display:inline-flex !important;
+  }
+  .nav.nav-expanded .nav-left{ max-height: var(--nav-expanded-h, 480px) !important; }
+  .nav.nav-collapsed .nav-left{ max-height: var(--nav-collapsed-h, 40px) !important; }
+  .nav.nav-collapsed .nav-left .nav-button:not(:first-child){
+    opacity:0 !important; transform: translateY(-8px) !important; pointer-events:none !important;
+  }
+  .nav.nav-expanded .nav-left .nav-button{ opacity:1 !important; transform: translateY(0) !important; }
+}
+
+
+/* === PATCH 7.10 === */
+/* B) Smooth collapse animation: avoid display:none on collapsed mobile items */
+@media (max-width: 640px){
+  /* Ensure items remain in flow for height transition */
+  .nav .nav-left .nav-button{ display:inline-flex !important; }
+  /* Collapsed state fades items instead of removing them, enabling reverse animation */
+  .nav.nav-collapsed .nav-left .nav-button:not(:first-child){
+    display:inline-flex !important;
+    opacity: 0 !important;
+    transform: translateY(-8px) !important;
+    pointer-events: none !important;
+    transition: opacity var(--nav-item-speed, .4s) ease, transform var(--nav-item-speed, .4s) ease !important;
+  }
+  /* Expanded shows them fully */
+  .nav.nav-expanded .nav-left .nav-button{
+    display:inline-flex !important;
+    opacity:1 !important;
+    transform: translateY(0) !important;
+  }
+}
+
+/* C) Work page dark mode body text + meta */
+html.dark .work-page, body.dark .work-page { color: #EAE7D4 !important; }
+html.dark .work-page .work-meta .desc,
+body.dark .work-page .work-meta .desc { color: #EAE7D4 !important; }
+html.dark .work-page .work-meta .title,
+body.dark .work-page .work-meta .title { color: #EAE7D4 !important; }
+
+
+/* === FINAL TYPOGRAPHIC LOCK === */
+/* 3) Global paragraphs: 120% line-height everywhere in sections */
+:root { --lh: 1.2 !important; }
+
+.section p {
+  line-height: var(--lh) !important;
+}
+
+/* 4) Work page body font + 120% line height */
+body.work-page {
+  font-family: 'Rhymes Text Trial', Arial, sans-serif !important;
+  line-height: 1.2;
+}
+
+.work-meta .desc {
+  font-family: 'Rhymes', 'Rhymes Text Trial', Arial, sans-serif !important;
+  line-height: 1.2 !important;
+}
+
+/* === Work page Rhymes enforcement (link fix) === */
+.work-page,
+.work-page p,
+.work-page .work-meta,
+.work-page .work-meta .desc {
+  font-family: 'Rhymes', 'Rhymes Text Trial', Arial, sans-serif !important;
+  line-height: 1.2 !important;
+}
+
+/* Work page Rhymes DEFENSE */
+.work-page, .work-page p, .work-page .work-meta, .work-page .work-meta .desc {
+  font-family: 'Rhymes', 'Rhymes Text Trial', Arial, sans-serif !important;
+  line-height: 1.2 !important;
+}
+
+/* === Rhymes alias (simpler family name) === */
+@font-face {
+  font-family: 'Rhymes';
+  src: local('Rhymes Text Trial Regular'), local('RhymesTextTrial-Regular'),
+       url('fonts/RhymesTextTrial-Regular.otf') format('opentype');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Prefer 'Rhymes' alias on the Work page to avoid any name mismatch */
+.work-page,
+.work-page p,
+.work-page .work-meta,
+.work-page .work-meta .desc {
+  font-family: 'Rhymes', 'Rhymes Text Trial', Arial, sans-serif !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+}
+
+
+/* === Work page fine-tuning === */
+body.work-page,
+body.work-page p,
+body.work-page .work-meta,
+body.work-page .work-meta .desc {
+  /* Make Rhymes look identical to homepage paragraphs */
+  font-family: 'Rhymes', 'Rhymes Text Trial', Arial, sans-serif !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;              /* stop inheriting body -0.01em */
+  font-weight: 400 !important;
+  font-synthesis-weight: none;               /* avoid synthetic bold */
+  font-synthesis-style: none;                /* avoid synthetic italic */
+  -webkit-font-smoothing: antialiased;       /* crisper on WebKit */
+  text-rendering: optimizeLegibility;
+}
